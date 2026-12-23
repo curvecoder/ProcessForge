@@ -34,4 +34,10 @@
       <AssemblyVersion>$(MinVerMajor).$(MinVerMinor).$(MinVerPatch).0</AssemblyVersion>
     </PropertyGroup>
   </Target>
+
+  <!-- A published package holds no folder of the machine that packed it: with ContinuousIntegrationBuild the compiler
+       writes /_/ instead of the local source path into the assembly and its debug file. Packing without it stops. -->
+  <Target Name="RequireMappedPathsWhenPacking" BeforeTargets="GenerateNuspec" Condition="'$(ContinuousIntegrationBuild)' != 'true'">
+    <Error Text="Pack with -p:ContinuousIntegrationBuild=true, so that the package holds no local path." />
+  </Target>
 </Project>

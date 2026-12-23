@@ -32,3 +32,4 @@ Toute modification de ProcessForge doit respecter :
 3. **Tests :** Nommage `MethodeCible_ScenarioOuCondition_ResultatAttendu`.
 4. **Mise à jour :** Compléter immédiatement ce fichier `FRAMEWORK.md` en cas d'ajout d'une nouvelle capacité.
 5. **Validation :** Valider par `./verify.ps1`.
+6. **Empaquetage :** `dotnet pack -c Release -p:ContinuousIntegrationBuild=true`. Avec cette option, le compilateur écrit `/_/` à la place du chemin local des sources dans l'assembly et son fichier de débogage : un paquet publié ne nomme ainsi aucun dossier de la machine qui l'a produit. Sans elle, l'empaquetage s'arrête sur une erreur.

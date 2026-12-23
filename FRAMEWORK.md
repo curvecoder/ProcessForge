@@ -32,3 +32,4 @@ All enhancements to ProcessForge must comply with:
 3. **Testing Standards:** Test naming convention `TargetMethod_ScenarioOrCondition_ExpectedResult`.
 4. **Documentation:** Update both `FRAMEWORK.md` and `FRAMEWORK.fr.md` immediately upon introducing or modifying capabilities.
 5. **Validation:** Full pass of `./verify.ps1`.
+6. **Packing:** `dotnet pack -c Release -p:ContinuousIntegrationBuild=true`. The flag writes `/_/` instead of the local source path into the assembly and its debug file, so a published package names no folder of the machine that packed it. Packing without it stops with an error.
